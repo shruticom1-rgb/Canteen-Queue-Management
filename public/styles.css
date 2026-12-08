@@ -1,0 +1,1302 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #0d243c;
+    --navy2: #071a2e;
+    --orange: #ff642f;
+    --purple: #5b35d5;
+    --text: #17233a;
+    --muted: #64748b;
+    --border: #e5e9ef;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #eff3f7;
+    color: var(--text);
+}
+
+
+/* ================= SIDEBAR ================= */
+
+.dashboard-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+.sidebar {
+    width: 290px;
+    min-width: 290px;
+    height: 100vh;
+
+    position: sticky;
+    top: 0;
+
+    padding: 18px 18px 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            #0f2540 0%,
+            #0a1d35 100%
+        );
+
+    color: white;
+
+    overflow: hidden;
+
+    transition:
+        width .35s ease,
+        min-width .35s ease,
+        padding .35s ease;
+}
+
+
+.brand {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    margin: 8px 8px 20px;
+}
+
+
+.brand-logo {
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffb742,
+            #ff7a1a
+        );
+
+    box-shadow: 0 10px 20px rgba(255, 145, 52, 0.25);
+
+    font-size: 29px;
+}
+
+
+.brand h2 {
+    margin: 0;
+
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: .4px;
+    line-height: 0.9;
+}
+
+
+.brand span {
+    display: block;
+
+    margin-top: 4px;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    opacity: 0.9;
+}
+
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+    margin-top: 10px;
+}
+
+
+.nav-link {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 13px 16px;
+
+    color: rgba(255,255,255,0.9);
+    text-decoration: none;
+
+    border-radius: 16px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    transition: .2s;
+}
+
+
+.nav-link:hover {
+    background: rgba(255,255,255,.08);
+}
+
+
+.nav-link.active {
+    background: linear-gradient(135deg, #7b5eea, #5d4de8);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+}
+
+
+.nav-link span {
+    width: 24px;
+
+    text-align: center;
+
+    font-size: 22px;
+}
+
+
+/* Sidebar decoration */
+
+.sidebar-decoration {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 285px;
+
+    overflow: hidden;
+}
+
+
+.good-food {
+    position: absolute;
+
+    left: 28px;
+    top: 22px;
+
+    transform: rotate(-4deg);
+
+    font-family: "Segoe Print", "Bradley Hand", cursive;
+    font-size: 20px;
+    line-height: 1.05;
+    text-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+
+
+.good-food span {
+    display: block;
+    color: #f3f5f8;
+}
+
+
+.good-food strong {
+    display: block;
+
+    color: #ffc857;
+    font-size: 25px;
+}
+
+
+.sidebar-food {
+    position: absolute;
+    left: -2px;
+    bottom: -38px;
+
+    width: 190px;
+    height: 150px;
+
+    border-radius: 18% 18% 32% 32%;
+
+    background-image: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=90');
+    background-size: cover;
+    background-position: center;
+    transform: none;
+    box-shadow: 0 18px 25px rgba(0,0,0,.2);
+}
+
+
+/* ================= MAIN ================= */
+
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+
+    transition: .35s;
+}
+
+
+/* ================= HIDE SIDEBAR ================= */
+
+.dashboard-shell.sidebar-hidden .sidebar {
+    width: 0;
+    min-width: 0;
+
+    padding-left: 0;
+    padding-right: 0;
+}
+
+
+/* ================= TOPBAR ================= */
+
+.topbar {
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 20px;
+
+    background: rgba(255,255,255,0.96);
+
+    border-bottom: 1px solid #edf1f6;
+}
+
+
+.menu-toggle {
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid #dfe7f1;
+    border-radius: 12px;
+
+    background: #fff;
+
+    color: #0d2944;
+
+    font-size: 22px;
+
+    cursor: pointer;
+}
+
+
+.menu-toggle:hover {
+    background: #f5f7fb;
+}
+
+
+.topbar-space {
+    flex: 1;
+}
+
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+}
+
+
+#user-name {
+    color: #273a5a;
+
+    font-size: 18px;
+    font-weight: 600;
+}
+
+
+.login-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 18px;
+
+    border: 1px solid #dbe4ee;
+    border-radius: 999px;
+
+    background: #f0f2fa;
+    color: #17233a;
+
+    text-decoration: none;
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+
+.login-btn:hover {
+    background: #edf1f7;
+}
+
+
+/* ================= CONTENT ================= */
+
+.content {
+    padding: 18px 18px 25px;
+}
+
+
+/* ================= HERO ================= */
+
+.hero {
+    position: relative;
+
+    min-height: 205px;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+
+    margin-bottom: 18px;
+    padding: 22px 20px 20px 28px;
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(90deg, rgba(12,18,27,.78) 0%, rgba(31,26,40,.48) 48%, rgba(15,12,20,.16) 100%),
+        url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1800&q=90") center/cover no-repeat;
+}
+
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(17,21,31,.35) 0%, rgba(17,21,31,.10) 52%, rgba(17,21,31,.02) 100%);
+}
+
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 540px;
+}
+
+
+.hero-small {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+
+.hero h1 {
+    margin: 8px 0 0;
+
+    font-size: 48px;
+    line-height: 0.92;
+    color: #ffffff;
+}
+
+
+.hero p {
+    margin: 18px 0 0;
+
+    font-size: 16px;
+    color: rgba(255,255,255,0.9);
+}
+
+
+.hero-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-top: 18px;
+    font-size: 11px;
+    color: #ffffff;
+}
+
+
+.hero-features span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+    font-size: 14px;
+}
+
+
+/* Hero food */
+
+.hero-food {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 430px;
+    height: 100%;
+    z-index: 1;
+}
+
+
+.burger {
+    position: absolute;
+    left: 100px;
+    bottom: -8px;
+
+    width: 235px;
+    height: 175px;
+
+    border-radius: 22px;
+
+    background-image: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=90');
+    background-size: cover;
+    background-position: center;
+    box-shadow:
+        0 18px 24px rgba(0,0,0,.22);
+}
+
+
+.hero-side-food {
+    position: absolute;
+    right: 85px;
+    bottom: 24px;
+
+    width: 125px;
+    height: 88px;
+
+    border-radius: 18px;
+
+    background-image: url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=90');
+    background-size: cover;
+    background-position: center;
+    box-shadow:
+        0 14px 18px rgba(0,0,0,.14);
+}
+
+
+.drink {
+    display: none;
+}
+
+
+
+.hero-message {
+    position: absolute;
+    right: 14px;
+    top: 20px;
+
+    z-index: 3;
+
+    color: #f4d070;
+    transform: rotate(5deg);
+    font-family: "Segoe Print", "Bradley Hand", cursive;
+    font-size: 22px;
+    line-height: 0.92;
+    text-shadow: 0 4px 16px rgba(0,0,0,.18);
+}
+
+
+/* ================= STATS ================= */
+
+.stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 16px;
+
+    margin-bottom: 18px;
+}
+
+
+.stat-card {
+    position: relative;
+
+    min-height: 118px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 14px 16px;
+
+    background: rgba(255,255,255,0.96);
+
+    border: 1px solid #edf2f7;
+    border-radius: 18px;
+
+    box-shadow: 0 3px 10px rgba(33, 45, 70, 0.05);
+}
+
+
+.stat-icon {
+    width: 46px;
+    height: 46px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 16px;
+
+    font-size: 22px;
+}
+
+
+.orange-card .stat-icon {
+    background: #ffefe2;
+}
+
+
+.yellow-card .stat-icon {
+    background: #fff2c8;
+}
+
+
+.blue-card .stat-icon {
+    background: #e5edff;
+}
+
+
+.green-card .stat-icon {
+    background: #ddf7e8;
+}
+
+
+.stat-card h3 {
+    margin: 0 0 4px;
+
+    font-size: 13px;
+    color: #2d3e5f;
+}
+
+
+.stat-card strong {
+    display: block;
+
+    font-size: 22px;
+    line-height: 1.1;
+    color: #252f45;
+}
+
+
+.stat-card p {
+    margin: 6px 0 0;
+
+    color: #6c7a91;
+    font-size: 11px;
+}
+
+
+.growth {
+    position: absolute;
+
+    right: 18px;
+    bottom: 18px;
+
+    color: #17a55a;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* ================= MAIN GRID ================= */
+
+.main-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.8fr)
+        minmax(320px, .95fr);
+
+    gap: 18px;
+
+    margin-bottom: 18px;
+}
+
+
+.card {
+    background: rgba(255,255,255,0.96);
+
+    border: 1px solid #edf2f7;
+    border-radius: 18px;
+
+    padding: 16px 16px 14px;
+
+    box-shadow: 0 3px 10px rgba(33, 45, 70, 0.04);
+}
+
+
+.card-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid #edf2f7;
+}
+
+
+.heading {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+.heading h2 {
+    margin: 0;
+
+    font-size: 15px;
+    color: #27385a;
+}
+
+
+.heading-icon {
+    font-size: 18px;
+}
+
+
+.serving {
+    font-size: 11px;
+    color: #536780;
+}
+
+
+.serving strong {
+    margin-left: 8px;
+
+    padding: 6px 10px;
+
+    border-radius: 8px;
+
+    color: #139653;
+
+    background: #dff7e9;
+    font-size: 11px;
+}
+
+
+/* ================= TABLE ================= */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+}
+
+
+th,
+td {
+    padding: 8px 7px;
+
+    border-bottom: 1px solid #e7ebf0;
+
+    text-align: left;
+
+    font-size: 11px;
+
+    white-space: nowrap;
+}
+
+
+th {
+    background: #fafbfc;
+
+    font-weight: bold;
+}
+
+
+td:first-child {
+    color: #4931c9;
+
+    font-weight: bold;
+}
+
+
+.status {
+    display: inline-block;
+
+    padding: 5px 9px;
+
+    border-radius: 6px;
+
+    background: #e5efff;
+
+    color: #1261d5;
+}
+
+
+.preparing {
+    background: #fff1d0;
+
+    color: #d87500;
+}
+
+
+.next-button {
+    display: block;
+
+    width: 230px;
+
+    margin: 10px auto 0;
+
+    padding: 9px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6940df,
+            #5530c7
+        );
+
+    color: white;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+.next-button:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 5px 14px rgba(89,48,200,.22);
+}
+
+
+/* ================= MENU ================= */
+
+.view-all {
+    color: #4931cc;
+
+    font-size: 13px;
+
+    text-decoration: none;
+}
+
+
+.food-list {
+    margin-top: 0;
+}
+
+
+.food-item {
+    display: grid;
+
+    grid-template-columns:
+        48px
+        1fr
+        45px
+        72px
+        12px;
+
+    align-items: center;
+
+    gap: 8px;
+
+    min-height: 48px;
+
+    border-bottom: 1px solid #e9edf2;
+}
+
+
+.food-photo {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    border-radius: 8px;
+
+    background: #fff4e6;
+    border: 1px solid rgba(74, 47, 37, 0.08);
+}
+
+.food-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+.food-item strong {
+    font-size: 12px;
+}
+
+
+.food-item b {
+    font-size: 11px;
+}
+
+
+.food-item span {
+    padding: 5px 6px;
+
+    border-radius: 6px;
+
+    background: #dff7e9;
+
+    color: #138c4b;
+
+    font-size: 9px;
+
+    text-align: center;
+}
+
+
+.food-item i {
+    color: #bdcce0;
+
+    font-size: 20px;
+
+    font-style: normal;
+}
+
+
+.full-menu {
+    display: block;
+
+    padding-top: 12px;
+
+    color: #4c31d0;
+
+    text-align: center;
+
+    text-decoration: none;
+
+    font-size: 12px;
+}
+
+
+/* ================= BOTTOM GRID ================= */
+
+.bottom-grid {
+    display: grid;
+
+    grid-template-columns:
+        1.35fr
+        1fr;
+
+    gap: 17px;
+}
+
+
+.section-heading {
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 17px;
+}
+
+
+.section-heading > span {
+    color: #6140d6;
+
+    font-size: 21px;
+}
+
+
+.section-heading h2 {
+    margin: 0;
+
+    font-size: 14px;
+}
+
+
+.steps {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+.step {
+    flex: 1;
+
+    text-align: center;
+}
+
+
+.step-icon {
+    width: 53px;
+    height: 53px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: auto;
+
+    border-radius: 50%;
+
+    font-size: 22px;
+}
+
+
+.step-icon.green {
+    background: #def8e9;
+
+    border: 1px solid #76dba7;
+}
+
+
+.step-icon.orange {
+    background: #fff1d4;
+
+    border: 1px solid #ffc965;
+}
+
+
+.step-icon.blue {
+    background: #e5efff;
+
+    border: 1px solid #9dc2ff;
+}
+
+
+.step-icon.red {
+    background: #ffedf1;
+
+    border: 1px solid #ff9eaf;
+}
+
+
+.step small {
+    display: block;
+
+    color: #6744d6;
+
+    font-size: 9px;
+}
+
+
+.step h3 {
+    margin: 7px 0 4px;
+
+    font-size: 11px;
+}
+
+
+.step p {
+    margin: 0;
+
+    color: #52647a;
+
+    font-size: 10px;
+
+    line-height: 1.45;
+}
+
+
+.step-arrow {
+    color: #bec9d8;
+
+    font-size: 18px;
+}
+
+
+/* ================= ANNOUNCEMENTS ================= */
+
+.announcement-card {
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+.red-icon {
+    color: #ef3340 !important;
+}
+
+
+.announcement-card ul {
+    margin: 0;
+
+    padding-left: 18px;
+
+    color: #35465e;
+
+    font-size: 11px;
+
+    line-height: 2.05;
+}
+
+
+.announcement-card li::marker {
+    color: #ff7a00;
+}
+
+
+.announcement-food {
+    position: absolute;
+
+    right: 18px;
+    bottom: -14px;
+
+    font-size: 60px;
+
+    opacity: .9;
+}
+
+
+/* ================= FOOTER ================= */
+
+footer {
+    padding: 15px;
+
+    color: #50627a;
+
+    text-align: center;
+
+    font-size: 10px;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1200px) {
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-food {
+        right: 20px;
+        opacity: .8;
+    }
+
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media (max-width: 800px) {
+
+    .sidebar {
+        position: fixed;
+
+        z-index: 1000;
+
+        left: 0;
+        top: 0;
+    }
+
+    .dashboard-shell.sidebar-hidden .sidebar {
+        width: 0;
+        min-width: 0;
+    }
+
+    .content {
+        padding: 12px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 25px;
+
+        min-height: 210px;
+    }
+
+    .hero-food {
+        opacity: .35;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .steps {
+        flex-direction: column;
+
+        gap: 12px;
+    }
+
+    .step-arrow {
+        transform: rotate(90deg);
+    }
+}
+
+
+@media (max-width: 550px) {
+
+    .topbar-right #user-name {
+        display: none;
+    }
+
+    .login-btn {
+        padding: 10px 15px;
+    }
+
+    .hero-features {
+        display: none;
+    }
+
+    .food-item {
+        grid-template-columns:
+            45px
+            1fr
+            40px
+            65px;
+    }
+
+    .food-item i {
+        display: none;
+    }
+}
+/* FIX SIDEBAR OVERLAPPING */
+
+.sidebar {
+    position: sticky !important;
+    z-index: 1 !important;
+}
+
+.sidebar-nav {
+    position: relative !important;
+    z-index: 100 !important;
+}
+
+.nav-link {
+    position: relative !important;
+    z-index: 101 !important;
+}
+
+/* Keep Good Food / Better Mood below navigation */
+.sidebar-decoration {
+    z-index: 1 !important;
+    pointer-events: none !important;
+}
+
+/* Put the decoration lower */
+.good-food {
+    top: 120px !important;
+}
+
+.sidebar-food {
+    bottom: -30px !important;
+    z-index: 1 !important;
+}
+/* =====================================================
+   HERO - CLEAN VERSION LIKE REFERENCE IMAGE
+   ===================================================== */
+
+/* Remove the food-photo background */
+.hero {
+    background: linear-gradient(
+        90deg,
+        #11141d 0%,
+        #20202a 55%,
+        #302e35 100%
+    ) !important;
+}
+
+/* Remove the extra overlay */
+.hero::before {
+    display: none !important;
+}
+
+
+/* =====================================================
+   SHOW ONLY ONE FOOD ITEM
+   ===================================================== */
+
+/* Hide the extra food items */
+.hero-side-food {
+    display: none !important;
+}
+
+.drink {
+    display: none !important;
+}
+
+
+/* Keep only the burger */
+.hero-food {
+    position: absolute !important;
+    right: 0 !important;
+    top: 0 !important;
+
+    width: 430px !important;
+    height: 100% !important;
+
+    z-index: 1 !important;
+}
+
+.burger {
+    display: block !important;
+
+    position: absolute !important;
+
+    right: 45px !important;
+    left: auto !important;
+    bottom: -5px !important;
+
+    width: 250px !important;
+    height: 180px !important;
+
+    border-radius: 25px !important;
+
+    background-image: url(
+        'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=90'
+    ) !important;
+
+    background-size: cover !important;
+    background-position: center !important;
+
+    box-shadow: 0 15px 25px rgba(0,0,0,.25) !important;
+}
+
+
+/* =====================================================
+   FRESH / TASTY / HEALTHY
+   ===================================================== */
+
+.hero-message {
+    right: 18px !important;
+    top: 25px !important;
+
+    z-index: 5 !important;
+
+    font-size: 27px !important;
+    line-height: .9 !important;
+}
+/* REMOVE SIDEBAR FOOD DECORATION */
+
+.sidebar-decoration {
+    display: none !important;
+}
+
+.sidebar-food {
+    display: none !important;
+}
+
+.good-food {
+    display: none !important;
+}

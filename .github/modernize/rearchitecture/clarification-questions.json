@@ -1,0 +1,652 @@
+{
+  "schema": "clarification-questions/v1",
+  "generated_at": "2026-10-28T09:38:17Z",
+  "user_input": "Execute the user's bounded migration in workspace `C:\\Users\\admin\\OneDrive\\Desktop\\JWP PROJECT`: migrate the existing Java application from `com.sun.net.httpserver.HttpServer` to Apache Tomcat 10.1+ servlet WAR deployment using Maven and `jakarta.servlet`. Before edits, inspect all Java, HTML, CSS, JS and existing endpoints/API requests; document behaviors/UI/auth/queue/payment semantics; preserve pages and behavior and valid users.properties; do not invent MySQL features or claim real payment processing. Inspect dirty state and read Java instructions at `C:\\Users\\admin\\AppData\\Roaming\\Code\\agentPlugins\\vscode-synced-customization-agent-host-copilotcli-397244793\\2003546562\\rules\\javaLspContext.instructions.md` before modifying Java. Produce an evidence-based implementation plan from inspection, then implement in manageable stages; if genuinely blocked/ambiguous, report findings and plan without unsafe edits. Verify no HttpServer remains, do not delete unrelated files, run feasible Maven tests/build. Do not claim Tomcat deployment/runtime verification unless performed. Final report must include precise modified/new file set, exact build/deploy commands, coverage and results, blockers, and whether Tomcat availability remains unverified. No unrelated Azure plan or broad assessment.",
+  "title": "Java HttpServer to Tomcat WAR Migration",
+  "assessment_snapshot": {
+    "intro": "The bounded request targets the existing Java web application and keeps its current frontend and behavior while changing its server deployment model.",
+    "bullets": [
+      "Workspace: C:\\Users\\admin\\OneDrive\\Desktop\\JWP PROJECT; visible directories include src, public, and out; no Git repository is present.",
+      "Recon reports 884 Java LOC and 646 JavaScript LOC (1,530 combined nonblank LOC); the request also requires inspection of HTML, CSS, endpoints, and API calls.",
+      "Target backend is explicitly Apache Tomcat 10.1+ with Maven WAR packaging and jakarta.servlet; preserve existing behavior and valid users.properties.",
+      "The requested scope excludes invented MySQL functionality, claims of real payment processing, unrelated Azure planning, and a broad assessment."
+    ]
+  },
+  "proposed_outcome": "Inspect the current application and document its evidenced pages, API requests, authentication, queue, and payment semantics before changing Java. Then migrate only the server-side hosting model to a Maven-built Jakarta Servlet WAR for Apache Tomcat 10.1+, preserve frontend files and existing behavior/configuration, verify the available Maven checks and that no com.sun.net.httpserver.HttpServer usage remains, and clearly distinguish build evidence from any Tomcat deployment/runtime validation not performed.",
+  "scope": [
+    "frontend",
+    "backend",
+    "generic"
+  ],
+  "status": "answered",
+  "questions": [
+    {
+      "id": "F1",
+      "kit": "frontend",
+      "field": "target.framework",
+      "title": "Frontend framework",
+      "question": "If any frontend framework change is intended, which target framework and major version should be used? The migration request otherwise says to preserve the existing pages and behavior.",
+      "importance": "required",
+      "impact": 4,
+      "recommended": "Keep the existing frontend unchanged",
+      "default": null,
+      "prefilled": true,
+      "prefilled_value": "Keep the existing frontend unchanged",
+      "answer": {
+        "value": "Keep the existing frontend unchanged",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Keep the existing frontend unchanged",
+          "label": "Keep the existing frontend unchanged"
+        },
+        {
+          "value": "React 18",
+          "label": "React 18"
+        },
+        {
+          "value": "Vue 3",
+          "label": "Vue 3"
+        },
+        {
+          "value": "Angular 17",
+          "label": "Angular 17"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F2",
+      "kit": "frontend",
+      "field": "target.component_library",
+      "title": "UI component library",
+      "question": "Should a target component/UI library be introduced, or should the current HTML/CSS UI remain unchanged as requested?",
+      "importance": "required",
+      "impact": 4,
+      "recommended": "Keep existing HTML/CSS; do not introduce a component library",
+      "default": null,
+      "prefilled": true,
+      "prefilled_value": "Keep existing HTML/CSS; do not introduce a component library",
+      "answer": {
+        "value": "Keep existing HTML/CSS; do not introduce a component library",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Keep existing HTML/CSS; do not introduce a component library",
+          "label": "Keep existing HTML/CSS; do not introduce a component library"
+        },
+        {
+          "value": "MUI v5",
+          "label": "MUI v5"
+        },
+        {
+          "value": "shadcn/ui",
+          "label": "shadcn/ui"
+        },
+        {
+          "value": "Bootstrap 5",
+          "label": "Bootstrap 5"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F3",
+      "kit": "frontend",
+      "field": "visual.screenshots",
+      "title": "UI visual references",
+      "question": "If visual redesign or pixel-level reproduction is intended, provide screenshots/screen recordings or a staging URL. Otherwise confirm that the existing UI should simply remain untouched.",
+      "importance": "required",
+      "impact": 3,
+      "recommended": null,
+      "default": null,
+      "prefilled": true,
+      "prefilled_value": "No redesign requested; preserve existing pages and UI. No screenshot or staging URL was supplied.",
+      "answer": {
+        "value": "No redesign requested; preserve existing pages and UI. No screenshot or staging URL was supplied.",
+        "source": "user"
+      },
+      "depends_on": null,
+      "type": "text",
+      "options": []
+    },
+    {
+      "id": "F4",
+      "kit": "frontend",
+      "field": "visual.design_system",
+      "title": "Design system",
+      "question": "Should the current CSS and visual design be preserved without redesign? If not, specify a design system, token source, or visual reference.",
+      "importance": "required",
+      "impact": 3,
+      "recommended": "Preserve current CSS and visual design; no UI redesign",
+      "default": "match existing pixel-by-pixel using extracted CSS custom properties",
+      "prefilled": true,
+      "prefilled_value": "Preserve current CSS and visual design; no UI redesign",
+      "answer": {
+        "value": "Preserve current CSS and visual design; no UI redesign",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Preserve current CSS and visual design; no UI redesign",
+          "label": "Preserve current CSS and visual design; no UI redesign"
+        },
+        {
+          "value": "Use a named design system or token source",
+          "label": "Use a named design system or token source"
+        },
+        {
+          "value": "Match existing UI pixel-by-pixel",
+          "label": "Match existing UI pixel-by-pixel"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F5",
+      "kit": "frontend",
+      "field": "compliance.accessibility",
+      "title": "Accessibility target",
+      "question": "Which accessibility standard should apply to any frontend changes?",
+      "importance": "recommended",
+      "impact": 2,
+      "recommended": "WCAG 2.1 AA",
+      "default": "WCAG 2.1 AA",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "WCAG 2.1 AA",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "WCAG 2.1 AA",
+          "label": "WCAG 2.1 AA"
+        },
+        {
+          "value": "WCAG 2.2 AA",
+          "label": "WCAG 2.2 AA"
+        },
+        {
+          "value": "Section 508",
+          "label": "Section 508"
+        },
+        {
+          "value": "No new accessibility target; preserve existing behavior",
+          "label": "No new accessibility target; preserve existing behavior"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F6",
+      "kit": "frontend",
+      "field": "compatibility.browsers",
+      "title": "Browser targets",
+      "question": "Which browsers and versions should the preserved frontend support?",
+      "importance": "recommended",
+      "impact": 2,
+      "recommended": "Modern evergreen browsers (latest 2 major versions)",
+      "default": "modern evergreen (Chrome, Firefox, Safari, Edge — latest 2 major versions)",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "modern evergreen (Chrome, Firefox, Safari, Edge — latest 2 major versions)",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Modern evergreen browsers (latest 2 major versions)",
+          "label": "Modern evergreen browsers (latest 2 major versions)"
+        },
+        {
+          "value": "Match currently supported browsers",
+          "label": "Match currently supported browsers"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F7",
+      "kit": "frontend",
+      "field": "responsive.breakpoints",
+      "title": "Responsive behavior",
+      "question": "What responsive layout strategy should be preserved or targeted?",
+      "importance": "recommended",
+      "impact": 2,
+      "recommended": "Preserve the current responsive layout and breakpoints",
+      "default": "mobile-first using existing breakpoints detected from codebase",
+      "prefilled": true,
+      "prefilled_value": "Preserve the current responsive layout and breakpoints",
+      "answer": {
+        "value": "Preserve the current responsive layout and breakpoints",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Preserve the current responsive layout and breakpoints",
+          "label": "Preserve the current responsive layout and breakpoints"
+        },
+        {
+          "value": "Mobile-first using existing breakpoints",
+          "label": "Mobile-first using existing breakpoints"
+        },
+        {
+          "value": "Desktop-only",
+          "label": "Desktop-only"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F8",
+      "kit": "frontend",
+      "field": "i18n.locales",
+      "title": "Locales in scope",
+      "question": "Which internationalization locales should remain in scope?",
+      "importance": "optional",
+      "impact": 1,
+      "recommended": "Preserve current locales",
+      "default": "preserve current locales; keep existing i18n library if present",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "preserve current locales; keep existing i18n library if present",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Preserve current locales",
+          "label": "Preserve current locales"
+        },
+        {
+          "value": "English only",
+          "label": "English only"
+        },
+        {
+          "value": "No localization",
+          "label": "No localization"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F9",
+      "kit": "frontend",
+      "field": "state_mgmt.preference",
+      "title": "Client-side state",
+      "question": "Should any existing client-side state-management pattern be retained?",
+      "importance": "optional",
+      "impact": 1,
+      "recommended": "Preserve existing pattern",
+      "default": "preserve existing pattern if identifiable; otherwise recommend minimal (component state + server-state library)",
+      "prefilled": true,
+      "prefilled_value": "No framework/state-management changes; preserve existing JavaScript behavior",
+      "answer": {
+        "value": "No framework/state-management changes; preserve existing JavaScript behavior",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Preserve existing pattern",
+          "label": "Preserve existing pattern"
+        },
+        {
+          "value": "No framework/state-management changes",
+          "label": "No framework/state-management changes"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F10",
+      "kit": "frontend",
+      "field": "routing.preference",
+      "title": "Frontend routing",
+      "question": "Should current URLs/navigation remain unchanged, and should any frontend routing library be introduced?",
+      "importance": "optional",
+      "impact": 1,
+      "recommended": "Preserve current URLs and navigation; no routing-library change",
+      "default": "use the de-facto router for the chosen target framework",
+      "prefilled": true,
+      "prefilled_value": "Preserve existing pages and behavior; no frontend framework change is requested",
+      "answer": {
+        "value": "Preserve existing pages and behavior; no frontend framework change is requested",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Preserve current URLs and navigation; no routing-library change",
+          "label": "Preserve current URLs and navigation; no routing-library change"
+        },
+        {
+          "value": "Use the target framework's default router",
+          "label": "Use the target framework's default router"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B1",
+      "kit": "backend",
+      "field": "target.framework",
+      "title": "Target server platform",
+      "question": "Confirm the target backend/runtime: Apache Tomcat 10.1+ servlet WAR deployment using Maven and jakarta.servlet.",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "Apache Tomcat 10.1+ servlet WAR (Maven, jakarta.servlet)",
+      "default": null,
+      "prefilled": true,
+      "prefilled_value": "Apache Tomcat 10.1+ servlet WAR (Maven, jakarta.servlet)",
+      "answer": {
+        "value": "Apache Tomcat 10.1+ servlet WAR (Maven, jakarta.servlet)",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Apache Tomcat 10.1+ servlet WAR (Maven, jakarta.servlet)",
+          "label": "Apache Tomcat 10.1+ servlet WAR (Maven, jakarta.servlet)"
+        },
+        {
+          "value": "Other Jakarta Servlet container/version",
+          "label": "Other Jakarta Servlet container/version"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B2",
+      "kit": "backend",
+      "field": "api.contract_preservation",
+      "title": "API compatibility",
+      "question": "Should all existing endpoints, requests, payloads, and observable response behavior remain compatible?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "must preserve",
+      "default": "must preserve",
+      "prefilled": true,
+      "prefilled_value": "must preserve",
+      "answer": {
+        "value": "must preserve",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "must preserve",
+          "label": "Must preserve existing contracts and behavior"
+        },
+        {
+          "value": "can break with versioning",
+          "label": "Breaking changes allowed only with versioning"
+        },
+        {
+          "value": "can break",
+          "label": "Breaking changes allowed"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B3",
+      "kit": "backend",
+      "field": "data.migration_strategy",
+      "title": "Data migration",
+      "question": "Should this server migration leave existing database schemas/data untouched (no migration), or is a separate data migration required?",
+      "importance": "required",
+      "impact": 4,
+      "recommended": "no migration",
+      "default": "TBD / assess in research phase",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "TBD / assess in research phase",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "no migration",
+          "label": "No schema/data migration; preserve current data behavior"
+        },
+        {
+          "value": "in-place",
+          "label": "In-place schema/data migration"
+        },
+        {
+          "value": "dual-write",
+          "label": "Dual-write transition"
+        },
+        {
+          "value": "new schema",
+          "label": "New schema with ETL"
+        },
+        {
+          "value": "TBD / assess in research phase",
+          "label": "Assess and decide in research phase"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B4",
+      "kit": "backend",
+      "field": "auth.framework",
+      "title": "Authentication preservation",
+      "question": "Should the current authentication/authorization mechanism and users.properties semantics be preserved as-is, with no new auth framework?",
+      "importance": "recommended",
+      "impact": 3,
+      "recommended": "Preserve existing authentication and users.properties semantics; no new framework",
+      "default": "preserve existing auth mechanism; detect from codebase",
+      "prefilled": true,
+      "prefilled_value": "Preserve valid users.properties; exact auth mechanism to be confirmed from source inspection",
+      "answer": {
+        "value": "Preserve valid users.properties; exact auth mechanism to be confirmed from source inspection",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Preserve existing authentication and users.properties semantics; no new framework",
+          "label": "Preserve existing authentication and users.properties semantics; no new framework"
+        },
+        {
+          "value": "Introduce a named authentication framework",
+          "label": "Introduce a named authentication framework"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B5",
+      "kit": "backend",
+      "field": "nfr.sla",
+      "title": "Service-level targets",
+      "question": "Are there explicit latency, throughput, or availability targets to meet, or should the migration match the current production baseline without regression?",
+      "importance": "recommended",
+      "impact": 2,
+      "recommended": "Match current production baseline; no regression",
+      "default": "match current production baseline; no regression",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "match current production baseline; no regression",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Match current production baseline; no regression",
+          "label": "Match current production baseline; no regression"
+        },
+        {
+          "value": "Explicit SLA targets to be supplied",
+          "label": "Explicit SLA targets to be supplied"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "G1",
+      "kit": "generic",
+      "field": "success.definition",
+      "title": "Definition of done",
+      "question": "Confirm the success criterion: preserve existing user-facing pages and behavior while migrating the Java server to the specified Tomcat WAR deployment, with evidence-based verification and no unsupported claims.",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "Preserve existing behaviors and pages; verify the migration with available tests/build and evidence",
+      "default": "feature parity with the current system; all existing user-facing behaviors preserved",
+      "prefilled": true,
+      "prefilled_value": "Preserve existing pages and behavior; run feasible Maven tests/build; verify no HttpServer remains; do not claim unperformed Tomcat runtime verification.",
+      "answer": {
+        "value": "Preserve existing pages and behavior; run feasible Maven tests/build; verify no HttpServer remains; do not claim unperformed Tomcat runtime verification.",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Preserve existing behaviors and pages; verify the migration with available tests/build and evidence",
+          "label": "Preserve existing behaviors and pages; verify the migration with available tests/build and evidence"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "G2",
+      "kit": "generic",
+      "field": "out_of_scope",
+      "title": "Out-of-scope boundaries",
+      "question": "Confirm the explicit boundaries: do not invent MySQL features, claim real payment processing, delete unrelated files, prepare an unrelated Azure plan, or perform a broad assessment.",
+      "importance": "recommended",
+      "impact": 4,
+      "recommended": "Apply all listed boundaries",
+      "default": "no explicit exclusions; agent will infer from project structure",
+      "prefilled": true,
+      "prefilled_value": "Do not invent MySQL features or claim real payment processing; do not delete unrelated files; no unrelated Azure plan or broad assessment.",
+      "answer": {
+        "value": "Do not invent MySQL features or claim real payment processing; do not delete unrelated files; no unrelated Azure plan or broad assessment.",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Apply all listed boundaries",
+          "label": "Apply all listed boundaries"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "G3",
+      "kit": "generic",
+      "field": "existing_tests.posture",
+      "title": "Existing test policy",
+      "question": "How should existing tests be treated if present? The request asks to run feasible Maven tests/build; should all existing tests be required to pass, or may equivalent tests replace outdated ones?",
+      "importance": "recommended",
+      "impact": 3,
+      "recommended": "must pass",
+      "default": "must pass",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "must pass",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "must pass",
+          "label": "All existing tests must pass"
+        },
+        {
+          "value": "can rewrite",
+          "label": "Equivalent tests may replace existing tests"
+        },
+        {
+          "value": "ignore",
+          "label": "Ignore outdated/broken tests and add tests from scratch"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "G4",
+      "kit": "generic",
+      "field": "target.output_location",
+      "title": "Implementation location",
+      "question": "Confirm the output location: modify the existing workspace in place rather than create a sibling project.",
+      "importance": "required",
+      "impact": 4,
+      "recommended": "in-place: C:\\Users\\admin\\OneDrive\\Desktop\\JWP PROJECT",
+      "default": "new sibling directory: JWP PROJECT-new",
+      "prefilled": true,
+      "prefilled_value": "in-place: C:\\Users\\admin\\OneDrive\\Desktop\\JWP PROJECT",
+      "answer": {
+        "value": "in-place: C:\\Users\\admin\\OneDrive\\Desktop\\JWP PROJECT",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "in-place: C:\\Users\\admin\\OneDrive\\Desktop\\JWP PROJECT",
+          "label": "In-place: existing workspace"
+        },
+        {
+          "value": "new sibling directory",
+          "label": "New sibling directory"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "G5",
+      "kit": "generic",
+      "field": "constraints.additional",
+      "title": "Additional constraints",
+      "question": "Add any additional requirements, exclusions, dependencies, compliance rules, or operational constraints not already listed.",
+      "importance": "optional",
+      "impact": 2,
+      "recommended": null,
+      "default": "None beyond the decisions listed in this specification.",
+      "prefilled": true,
+      "prefilled_value": "None beyond the decisions listed in this specification.",
+      "answer": {
+        "value": "None beyond the decisions listed in this specification.",
+        "source": "user"
+      },
+      "depends_on": null,
+      "type": "text",
+      "options": []
+    }
+  ]
+}

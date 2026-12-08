@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Place Order | Canteen Digital Queue</title>
+    <link rel="stylesheet" href="place-order.css" />
+  </head>
+  <body>
+    <main class="order-page">
+      <header class="order-header">
+        <div class="brand-lockup">
+          <a class="back-button" href="index.html" aria-label="Back to dashboard">←</a>
+          <div class="brand-mark">🍴</div>
+          <div><h1>Place Your Order</h1><p>Choose your food and get your queue token</p></div>
+        </div>
+        <span id="user-name">Hi, Guest</span>
+      </header>
+
+      <section class="order-layout">
+        <div class="items-panel">
+          <div class="section-heading"><div><p class="eyebrow">Canteen menu</p><h2>Select your favorites</h2></div><span id="item-count">0 items</span></div>
+          <div id="order-items" class="order-items"></div>
+        </div>
+
+        <aside class="summary-panel">
+          <p class="eyebrow">Ready to order?</p>
+          <h2>Order Summary</h2>
+          <div id="summary-items" class="summary-items"><p class="empty-summary">Your order is empty.</p></div>
+          <div class="summary-row"><span>Subtotal</span><strong id="subtotal">₹0</strong></div>
+          <div class="summary-row"><span>Service fee</span><strong>₹0</strong></div>
+          <div class="summary-total"><span>Total</span><strong id="total">₹0</strong></div>
+          <button id="place-order-button" class="place-order-button" disabled>Place Order &amp; Get Token</button>
+          <p id="order-message" class="order-message" role="status"></p>
+        </aside>
+      </section>
+    </main>
+    <script src="place-order.js"></script>
+  </body>
+</html>

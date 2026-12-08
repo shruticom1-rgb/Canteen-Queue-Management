@@ -1,0 +1,46 @@
+project:
+  scope_path: "."
+  loc: 1530
+  languages: [Java, JavaScript]
+  git: false
+  structure:
+    src: "Application source tree"
+    public: "Web pages and static assets"
+    out: "Generated or compiled output (excluded from LOC)"
+  notes: "Small Java web application with a browser-facing UI; recon counted 884 Java and 646 JavaScript LOC."
+
+assessment:
+  change_type: rewrite
+  rationale: |
+    The request replaces the com.sun.net.httpserver request/response model with
+    Jakarta Servlet deployment as a Maven-built WAR on Apache Tomcat 10.1+.
+    Although the language remains Java, the server lifecycle and HTTP integration
+    model change. Recon found a small, single-project workspace (1530 LOC; Java
+    and JavaScript; no Git repository).
+  transformations:
+    - fromStack: "com.sun.net.httpserver.HttpServer"
+      fromStackVersion: null
+      toStack: "Apache Tomcat with Jakarta Servlet"
+      toStackVersion: "Tomcat 10.1+ / Jakarta Servlet 6.0 / Java 17 / Maven WAR"
+  grouping_needed: false
+  deep_planning: false
+
+progress_sync:
+  run_id: 7066a3b4-7f91-4b69-96bc-90f99b47cc39
+  grouping_mode: none
+  execution_mode: pending
+  plan_start_time: "2026-10-28T09:43:25Z"
+  plan_completed_time: "2026-10-28T09:43:25Z"
+  execution_start_time: null
+  execution_completed_time: null
+  validation_start_time: null
+  validation_completed_time: null
+  total_phases: 8
+  completed_phases: 0
+  total_modules: 1
+  completed_modules: 0
+  total_tasks: 12
+  completed_tasks: 0
+  total_commits: 0
+  build_verified: false
+  test_verified: false

@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Canteen Dashboard</title>
+
+    <link rel="stylesheet" href="styles.css?v=11">
+</head>
+
+<body>
+
+<div class="dashboard-shell">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                🍴
+            </div>
+
+            <div>
+                <h2>CANTEEN</h2>
+                <span>DIGITAL QUEUE</span>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="index.html" class="nav-link active">
+                <span>🏠</span>
+                <strong>Dashboard</strong>
+            </a>
+
+            <a href="menu.html" class="nav-link">
+                <span>🍽️</span>
+                <strong>Menu</strong>
+            </a>
+
+            <a href="my-orders.html" class="nav-link">
+                <span>📋</span>
+                <strong>My Orders</strong>
+            </a>
+
+            <a href="queue-status.html" class="nav-link">
+                <span>👥</span>
+                <strong>Queue Status</strong>
+            </a>
+
+            <a href="#" class="nav-link">
+                <span>📞</span>
+                <strong>Contact Us</strong>
+            </a>
+
+        </nav>
+
+
+        <!-- Decorative food area -->
+
+        <div class="sidebar-decoration">
+
+            <div class="good-food">
+                <span>Good Food</span>
+                <strong>Better Mood</strong>
+            </div>
+
+            <div class="sidebar-food">
+                🍔
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="dashboard-main">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <button
+                id="menu-toggle"
+                class="menu-toggle"
+                type="button">
+
+                ☰
+
+            </button>
+
+
+            <div class="topbar-space"></div>
+
+
+            <div class="topbar-right">
+
+                <span id="user-name">
+                    Hi, Guest
+                </span>
+
+                <a href="login.html" class="login-btn" id="login-button">
+                    👤 &nbsp; Login
+                </a>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <div class="content">
+
+
+            <!-- ================= HERO ================= -->
+
+            <section class="hero">
+
+                <div class="hero-content">
+
+                    <span class="hero-small">
+                        WELCOME TO
+                    </span>
+
+                    <h1>
+                        Canteen!
+                    </h1>
+
+                    <p>
+                        Order your favorite food and skip the line.
+                    </p>
+
+
+                    <div class="hero-features">
+
+                        <span>
+                            ⚡ Fast Service
+                        </span>
+
+                        <span>
+                            🛡️ Fresh Food
+                        </span>
+
+                        <span>
+                            😊 Better Experience
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hero-food">
+
+                    <div class="burger" aria-label="Veg Burger"></div>
+
+                    <div class="hero-side-food" aria-label="Pasta"></div>
+
+                    <div class="drink" aria-label="Cold Coffee"></div>
+
+                </div>
+
+
+                <div class="hero-message">
+
+                    <strong>Fresh</strong>
+                    <br>
+
+                    <strong>Tasty</strong>
+                    <br>
+
+                    <strong>Healthy</strong>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ================= STATS ================= -->
+
+            <section class="stats">
+
+
+                <article class="stat-card orange-card">
+
+                    <div class="stat-icon">
+                        📋
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Total Orders
+                        </h3>
+
+                        <strong id="total-orders">
+                            0
+                        </strong>
+
+                        <p>
+                            Today
+                        </p>
+
+                    </div>
+
+                    <span class="growth">
+                        ↑ 12%
+                    </span>
+
+                </article>
+
+
+
+                <article class="stat-card yellow-card">
+
+                    <div class="stat-icon">
+                        ⏳
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Pending Orders
+                        </h3>
+
+                        <strong id="pending-orders">
+                            0
+                        </strong>
+
+                        <p>
+                            Waiting
+                        </p>
+
+                    </div>
+
+                    <span class="growth">
+                        ↑ 5%
+                    </span>
+
+                </article>
+
+
+
+                <article class="stat-card blue-card">
+
+                    <div class="stat-icon">
+                        🍲
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Preparing
+                        </h3>
+
+                        <strong id="preparing-orders">
+                            0
+                        </strong>
+
+                        <p>
+                            In Kitchen
+                        </p>
+
+                    </div>
+
+                    <span class="growth">
+                        ↑ 3%
+                    </span>
+
+                </article>
+
+
+
+                <article class="stat-card green-card">
+
+                    <div class="stat-icon">
+                        ✓
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Ready to Serve
+                        </h3>
+
+                        <strong id="ready-orders">
+                            0
+                        </strong>
+
+                        <p>
+                            Ready
+                        </p>
+
+                    </div>
+
+                    <span class="growth">
+                        ↑ 8%
+                    </span>
+
+                </article>
+
+            </section>
+
+
+
+            <!-- ================= QUEUE + MENU ================= -->
+
+            <section class="main-grid">
+
+
+                <!-- CURRENT QUEUE -->
+
+                <div class="card queue-card">
+
+                    <div class="card-header">
+
+                        <div class="heading">
+
+                            <span class="heading-icon purple">
+                                👥
+                            </span>
+
+                            <h2>
+                                Current Queue
+                            </h2>
+
+                        </div>
+
+
+                        <div class="serving">
+
+                            Currently Serving
+
+                            <strong id="current-status">
+                                Waiting
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Token No.
+                                    </th>
+
+                                    <th>
+                                        Customer
+                                    </th>
+
+                                    <th>
+                                        Items
+                                    </th>
+
+                                    <th>
+                                        Status
+                                    </th>
+
+                                    <th>
+                                        Time
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="queue-list">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <button
+                        id="call-next"
+                        class="next-button"
+                        type="button">
+
+                        Next Token
+                        <span>→</span>
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- TODAY'S MENU -->
+
+                <div class="card menu-card">
+
+                    <div class="card-header">
+
+                        <div class="heading">
+
+                            <span class="heading-icon green">
+                                🍴
+                            </span>
+
+                            <h2>
+                                Today's Menu
+                            </h2>
+
+                        </div>
+
+
+                        <a
+                            href="menu.html"
+                            class="view-all">
+
+                            View All
+
+                        </a>
+
+                    </div>
+
+
+                    <div class="food-list">
+
+
+                        <div class="food-item">
+
+                            <div class="food-photo burger-photo">
+                                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=90" alt="Veg Burger">
+                            </div>
+
+                            <strong>
+                                Veg Burger
+                            </strong>
+
+                            <b>
+                                ₹80
+                            </b>
+
+                            <span>
+                                Available
+                            </span>
+
+                            <i>›</i>
+
+                        </div>
+
+
+
+                        <div class="food-item">
+
+                            <div class="food-photo pizza-photo">
+                                <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=90" alt="Cheese Pizza">
+                            </div>
+
+                            <strong>
+                                Cheese Pizza
+                            </strong>
+
+                            <b>
+                                ₹120
+                            </b>
+
+                            <span>
+                                Available
+                            </span>
+
+                            <i>›</i>
+
+                        </div>
+
+
+
+                        <div class="food-item">
+
+                            <div class="food-photo sandwich-photo">
+                                <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=900&q=90" alt="Veg Sandwich">
+                            </div>
+
+                            <strong>
+                                Veg Sandwich
+                            </strong>
+
+                            <b>
+                                ₹60
+                            </b>
+
+                            <span>
+                                Available
+                            </span>
+
+                            <i>›</i>
+
+                        </div>
+
+
+
+                        <div class="food-item">
+
+                            <div class="food-photo pasta-photo">
+                                <img src="https://tastesbetterfromscratch.com/wp-content/uploads/2020/03/Penne-Arrabbiata-1-2-500x500.jpg" alt="Pasta">
+                            </div>
+
+                            <strong>
+                                Pasta
+                            </strong>
+
+                            <b>
+                                ₹100
+                            </b>
+
+                            <span>
+                                Available
+                            </span>
+
+                            <i>›</i>
+
+                        </div>
+
+
+
+                        <div class="food-item">
+
+                            <div class="food-photo coffee-photo">
+                                <img src="https://jalojog.com/wp-content/uploads/2024/04/Cold_Coffee.jpg" alt="Cold Coffee">
+                            </div>
+
+                            <strong>
+                                Cold Coffee
+                            </strong>
+
+                            <b>
+                                ₹50
+                            </b>
+
+                            <span>
+                                Available
+                            </span>
+
+                            <i>›</i>
+
+                        </div>
+
+                    </div>
+
+
+                    <a
+                        href="menu.html"
+                        class="full-menu">
+
+                        View Full Menu →
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ================= BOTTOM ================= -->
+
+            <section class="bottom-grid">
+
+
+                <!-- HOW IT WORKS -->
+
+                <div class="card how-card">
+
+                    <div class="section-heading">
+
+                        <span>
+                            ⓘ
+                        </span>
+
+                        <h2>
+                            How It Works
+                        </h2>
+
+                    </div>
+
+
+                    <div class="steps">
+
+
+                        <div class="step">
+
+                            <div class="step-icon green">
+                                📋
+                            </div>
+
+                            <small>1</small>
+
+                            <h3>
+                                Choose Food
+                            </h3>
+
+                            <p>
+                                Select your<br>
+                                favorite food
+                            </p>
+
+                        </div>
+
+
+                        <div class="step-arrow">
+                            →
+                        </div>
+
+
+                        <div class="step">
+
+                            <div class="step-icon orange">
+                                🛒
+                            </div>
+
+                            <small>2</small>
+
+                            <h3>
+                                Place Order
+                            </h3>
+
+                            <p>
+                                Place your order<br>
+                                online
+                            </p>
+
+                        </div>
+
+
+                        <div class="step-arrow">
+                            →
+                        </div>
+
+
+                        <div class="step">
+
+                            <div class="step-icon blue">
+                                🎟️
+                            </div>
+
+                            <small>3</small>
+
+                            <h3>
+                                Get Token
+                            </h3>
+
+                            <p>
+                                Receive your<br>
+                                digital token
+                            </p>
+
+                        </div>
+
+
+                        <div class="step-arrow">
+                            →
+                        </div>
+
+
+                        <div class="step">
+
+                            <div class="step-icon red">
+                                🔔
+                            </div>
+
+                            <small>4</small>
+
+                            <h3>
+                                Wait & Collect
+                            </h3>
+
+                            <p>
+                                We'll notify you<br>
+                                when it's ready
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ANNOUNCEMENTS -->
+
+                <div class="card announcement-card">
+
+                    <div class="section-heading">
+
+                        <span class="red-icon">
+                            📢
+                        </span>
+
+                        <h2>
+                            Announcements
+                        </h2>
+
+                    </div>
+
+
+                    <ul>
+
+                        <li>
+                            Get 10% off on all orders above ₹200!
+                        </li>
+
+                        <li>
+                            Today's special: Cheese Pizza 🍕
+                        </li>
+
+                        <li>
+                            Beat the line. Order online!
+                        </li>
+
+                        <li>
+                            Timings: 8:00 AM – 9:00 PM
+                        </li>
+
+                    </ul>
+
+
+                    <div class="announcement-food">
+                        🍝
+                    </div>
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            © 2024 Canteen Digital Queue.
+            All rights reserved.
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="script.js?v=11"></script>
+
+
+<!-- ================= USERNAME FIX ================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const username = localStorage.getItem("canteenUsername");
+
+    const userNameElement = document.getElementById("user-name");
+
+    const loginButton = document.getElementById("login-button");
+
+
+    if (username && username.trim() !== "") {
+
+        userNameElement.textContent = "Hi, " + username;
+
+        if (loginButton) {
+
+            loginButton.innerHTML = "👤 &nbsp; Logout";
+
+            loginButton.href = "#";
+
+            loginButton.addEventListener("click", function (event) {
+
+                event.preventDefault();
+
+                localStorage.removeItem("canteenUsername");
+
+                window.location.href = "login.html";
+
+            });
+
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

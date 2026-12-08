@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Bookings</title>
+  <link rel="stylesheet" href="my-orders.css">
+</head>
+<body>
+  <main class="page">
+    <header class="site-header">
+      <a class="back-link" href="index.html" aria-label="Back to dashboard">←</a>
+      <h1>Your Bookings</h1>
+      <span id="user-name"></span>
+      <a class="browse-link" href="menu.html">Browse Menu</a>
+    </header>
+
+    <section class="bookings-intro" aria-labelledby="page-subtitle">
+      <div>
+        <p class="eyebrow">ORDER DASHBOARD</p>
+        <p class="subtitle" id="page-subtitle">Track your bookings and payment status in one place.</p>
+      </div>
+      <div class="bill-summary" aria-live="polite">
+        <span class="bill-label">Total Bill</span>
+        <strong id="total-bill">₹0</strong>
+      </div>
+    </section>
+
+    <section id="orders-list" class="orders-list" aria-label="Your bookings"></section>
+  </main>
+
+  <dialog id="checkout-dialog" class="checkout-dialog" aria-labelledby="checkout-title">
+    <form id="checkout-form" novalidate>
+      <div class="checkout-heading">
+        <div>
+          <p class="eyebrow">DEMO CHECKOUT</p>
+          <h2 id="checkout-title">Complete payment</h2>
+        </div>
+        <button class="dialog-close" type="button" data-close-checkout aria-label="Close checkout">×</button>
+      </div>
+      <p class="checkout-notice">Demo only: no real payment is processed. Do not enter real bank or card details.</p>
+      <div id="upi-fields" class="checkout-fields" hidden>
+        <label for="upi-id">UPI ID</label>
+        <input id="upi-id" name="upiId" type="text" autocomplete="off" placeholder="name@bank" pattern="[A-Za-z0-9._\-]+@[A-Za-z0-9.\-]+" required />
+      </div>
+      <div id="card-fields" class="checkout-fields" hidden>
+        <label for="card-number">Card number</label>
+        <input id="card-number" name="cardNumber" type="text" inputmode="numeric" autocomplete="off" placeholder="Demo card number" pattern="[0-9 ]{12,23}" maxlength="23" required />
+        <div class="card-extra-fields">
+          <div>
+            <label for="card-expiry">Expiry</label>
+            <input id="card-expiry" name="cardExpiry" type="month" autocomplete="off" required />
+          </div>
+          <div>
+            <label for="card-cvv">CVV</label>
+            <input id="card-cvv" name="cardCvv" type="password" inputmode="numeric" autocomplete="off" placeholder="123" pattern="[0-9]{3,4}" maxlength="4" required />
+          </div>
+        </div>
+      </div>
+      <p id="cash-note" class="checkout-notice" hidden>Confirm only after you have paid cash at the canteen counter.</p>
+      <p id="checkout-error" class="checkout-error" role="alert" hidden></p>
+      <div class="checkout-actions">
+        <button class="checkout-cancel" type="button" data-close-checkout>Back</button>
+        <button class="checkout-submit" type="submit">Confirm demo payment</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="my-orders.js"></script>
+</body>
+</html>
